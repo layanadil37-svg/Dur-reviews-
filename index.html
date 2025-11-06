@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: transparent;
+            padding: 40px 20px;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h2 {
+            font-size: 2.5em;
+            color: #380608;
+            margin-bottom: 20px;
+        }
+
+        .header-line {
+            width: 100px;
+            height: 4px;
+            background: #EFE7D3;
+            margin: 0 auto 20px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            background: linear-gradient(135deg, #EFE7D3 0%, #F5F0E8 100%);
+            border: 2px solid #380608;
+            border-radius: 15px;
+            padding: 60px 80px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .decorative-circle-1 {
+            position: absolute;
+            top: -64px;
+            right: -64px;
+            width: 128px;
+            height: 128px;
+            background: #380608;
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .decorative-circle-2 {
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 160px;
+            height: 160px;
+            background: #380608;
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .review-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .user-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(56, 6, 8, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: #380608;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 30px;
+        }
+
+        .star {
+            width: 30px;
+            height: 30px;
+            fill: #fbbf24;
+        }
+
+        .star.empty {
+            fill: #d1d5db;
+        }
+
+        .review-text {
+            color: #380608;
+            font-size: 1.5em;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .review-author {
+            color: #380608;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .review-date {
+            color: #380608;
+            opacity: 0.7;
+            font-size: 0.9em;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #380608;
+            color: #EFE7D3;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-btn.prev {
+            left: 20px;
+        }
+
+        .nav-btn.next {
+            right: 20px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(56, 6, 8, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #380608;
+            width: 32px;
+            border-radius: 6px;
+        }
+
+        .add-review-btn {
+            display: block;
+            margin: 0 auto 40px;
+            background: #380608;
+            color: #EFE7D3;
+            border: 2px solid #EFE7D3;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .add-review-btn:hover {
+            background: #5a0a0d;
+            transform: scale(1.05);
+        }
+
+        .review-form {
+            background: white;
+            border: 2px solid #EFE7D3;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .review-form.active {
+            display: block;
+        }
+
+        .review-form h3 {
+            color: #380608;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #380608;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #EFE7D3;
+            border-radius: 8px;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #380608;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .rating-input .star {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .rating-input .star:hover {
+            transform: scale(1.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #380608;
+            color: #EFE7D3;
+            border: 2px solid #380608;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5a0a0d;
+        }
+
+        .loading {
+            text-align: center;
+            color: #380608;
+            padding: 40px;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .slider-wrapper {
+                padding: 40px 20px;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+
+            .nav-btn.prev {
+                left: 10px;
+            }
+
+            .nav-btn.next {
+                right: 10px;
+            }
+
+            .header h2 {
+                font-size: 2em;
+            }
+
+            .review-text {
+                font-size: 1.2em;
+            }
+
+            .review-author {
+                font-size: 1.4em;
+            }
+
+            .review-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reviews-container">
+        <div class="header">
+            <h2>What Our Clients Say</h2>
+            <div class="header-line"></div>
+            <p>Trusted by luxury watch enthusiasts worldwide</p>
+        </div>
+
+        <div class="slider-wrapper">
+            <div class="decorative-circle-1"></div>
+            <div class="decorative-circle-2"></div>
+
+            <div class="review-content" id="reviewContent">
+                <div class="loading">Loading reviews...</div>
+            </div>
+
+            <button class="nav-btn prev" onclick="changeSlide(-1)">‹</button>
+            <button class="nav-btn next" onclick="changeSlide(1)">›</button>
+
+            <div class="dots" id="dotsContainer"></div>
+        </div>
+
+        <button class="add-review-btn" onclick="toggleForm()">Share Your Experience</button>
+
+        <div class="review-form" id="reviewForm">
+            <h3>Share Your Review</h3>
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="nameInput" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Your Rating</label>
+                <div class="rating-input" id="ratingInput">
+                    <svg class="star" onclick="setRating(1)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star" onclick="setRating(2)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star" onclick="setRating(3)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star" onclick="setRating(4)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star" onclick="setRating(5)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Your Review</label>
+                <textarea id="commentInput" placeholder="Share your experience..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="submitReview()">Submit Review</button>
+        </div>
+    </div>
+
+    <script>
+        const defaultReviews = [
+            {
+                id: 1,
+                name: "أحمد العمري",
+                rating: 5,
+                comment: "خدمة ممتازة وساعات فاخرة بجودة عالية. تجربة تسوق رائعة!",
+                date: "2024-10-15"
+            },
+            {
+                id: 2,
+                name: "Sarah Johnson",
+                rating: 5,
+                comment: "Exceptional quality and authentic luxury watches. Highly recommended!",
+                date: "2024-10-20"
+            },
+            {
+                id: 3,
+                name: "محمد السعيد",
+                rating: 4,
+                comment: "ساعات أصلية ومزاد شفاف. سعيد جداً بالشراء",
+                date: "2024-10-25"
+            }
+        ];
+
+        let reviews = [];
+        let currentIndex = 0;
+        let currentRating = 5;
+        let autoSlideInterval;
+
+        function loadReviews() {
+            const stored = localStorage.getItem('durReviews');
+            if (stored) {
+                reviews = JSON.parse(stored);
+            } else {
+                reviews = [...defaultReviews];
+                localStorage.setItem('durReviews', JSON.stringify(reviews));
+            }
+            renderReview();
+            renderDots();
+        }
+
+        function saveReviews() {
+            localStorage.setItem('durReviews', JSON.stringify(reviews));
+        }
+
+        function renderReview() {
+            const review = reviews[currentIndex];
+            const content = document.getElementById('reviewContent');
+            
+            const stars = Array(5).fill(0).map((_, i) => 
+                `<svg class="star ${i >= review.rating ? 'empty' : ''}" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>`
+            ).join('');
+
+            content.innerHTML = `
+                <div class="user-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <div class="stars">${stars}</div>
+                <div class="review-text">"${review.comment}"</div>
+                <div class="review-author">${review.name}</div>
+                <div class="review-date">${review.date}</div>
+            `;
+        }
+
+        function renderDots() {
+            const dotsContainer = document.getElementById('dotsContainer');
+            dotsContainer.innerHTML = reviews.map((_, i) => 
+                `<span class="dot ${i === currentIndex ? 'active' : ''}" onclick="goToSlide(${i})"></span>`
+            ).join('');
+        }
+
+        function changeSlide(direction) {
+            currentIndex = (currentIndex + direction + reviews.length) % reviews.length;
+            renderReview();
+            renderDots();
+            resetAutoSlide();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            renderReview();
+            renderDots();
+            resetAutoSlide();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                changeSlide(1);
+            }, 5000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        function toggleForm() {
+            const form = document.getElementById('reviewForm');
+            const btn = document.querySelector('.add-review-btn');
+            
+            if (form.classList.contains('active')) {
+                form.classList.remove('active');
+                btn.textContent = 'Share Your Experience';
+            } else {
+                form.classList.add('active');
+                btn.textContent = 'Close Form';
+            }
+        }
+
+        function setRating(rating) {
+            currentRating = rating;
+            updateRatingStars();
+        }
+
+        function updateRatingStars() {
+            const stars = document.querySelectorAll('#ratingInput .star');
+            stars.forEach((star, i) => {
+                if (i < currentRating) {
+                    star.classList.remove('empty');
+                } else {
+                    star.classList.add('empty');
+                }
+            });
+        }
+
+        function submitReview() {
+            const name = document.getElementById('nameInput').value.trim();
+            const comment = document.getElementById('commentInput').value.trim();
+
+            if (!name || !comment) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const newReview = {
+                id: Date.now(),
+                name: name,
+                rating: currentRating,
+                comment: comment,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            reviews.push(newReview);
+            saveReviews();
+
+            document.getElementById('nameInput').value = '';
+            document.getElementById('commentInput').value = '';
+            currentRating = 5;
+            updateRatingStars();
+
+            currentIndex = reviews.length - 1;
+            renderReview();
+            renderDots();
+            toggleForm();
+            
+            alert('شكراً! تم إضافة تقييمك بنجاح!');
+        }
+
+        function init() {
+            loadReviews();
+            startAutoSlide();
+            updateRatingStars();
+        }
+
+        init();
+    </script>
+</body>
+</html>
